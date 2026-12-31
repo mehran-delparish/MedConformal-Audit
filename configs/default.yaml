@@ -1,0 +1,56 @@
+seed: 42
+device: "auto"  # "auto", "cuda", or "cpu"
+
+data:
+  dataset: "pneumoniamnist"
+  image_size: 224
+  root_dir: "./data"
+  cal_split: "val"        # Calibration set split ("val" has 524 samples)
+  test_split: "test"      # Held-out evaluation split ("test" has 624 samples)
+  max_cal_samples: null   # Set integer (e.g. 200) for fast smoke test; null for full split
+  max_test_samples: null  # Set integer (e.g. 200) for fast smoke test; null for full split
+  batch_size: 32
+  num_workers: 0
+
+model:
+  name: "densenet121-res224-all"
+  target_pathology: "Pneumonia"
+  use_temperature_scaling: true
+
+conformal:
+  alphas: [0.05, 0.10, 0.15, 0.20]
+  primary_alpha: 0.10     # 90% target coverage guarantee
+  methods:
+    - "split_lac"         # Standard Split Conformal (Least Ambiguous Set-Valued Classifier)
+    - "mondrian_lac"      # Class-Conditional (Mondrian) Conformal Prediction
+
+audit:
+  bootstrap_resamples: 500
+  gradcam_num_samples: 12
+  perturbations:
+    - name: "clean"
+      type: "identity"
+      severity: 0.0
+    - name: "hospital_marker"
+      type: "hospital_marker"
+      severity: 1.0
+    - name: "collimation_border"
+      type: "collimation_border"
+      severity: 0.15
+    - name: "exposure_shift"
+      type: "exposure_shift"
+      severity: 0.45
+    - name: "quantum_noise"
+      type: "quantum_noise"
+      severity: 0.12
+    - name: "motion_blur"
+      type: "motion_blur"
+      severity: 2.0
+    - name: "combined_shift"
+      type: "combined_shift"
+      severity: 1.0
+
+output:
+  results_dir: "./results"
+  save_figures: true
+  figure_dpi: 200

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use MedConformal-Audit in your research, please cite it as below."
+title: "MedConformal-Audit: Training-Free Conformal Prediction & Clinical Shortcut Stress-Testing for Pretrained Medical Vision Models"
+type: software
+authors:
+  - family-names: "Delparish"
+    given-names: "Mehran"
+    email: "mehrandelparish.sci@gmail.com"
+repository-code: "https://github.com/mehran-delparish/MedConformal-Audit"
+version: 0.1.0
+date-released: 2026-12-30
+license: MIT
+keywords:
+  - conformal-prediction
+  - medical-imaging
+  - trustworthy-ai
+  - shortcut-learning
+  - uncertainty-quantification
+  - chest-xray
+  - grad-cam
